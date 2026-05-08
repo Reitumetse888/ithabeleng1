@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jay's Restaurant | Modern Comfort Food</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== DARK, MODERN HEADER ===== */
+        .site-header {
+            background: #0a0a0a;
+            border-bottom: 1px solid #2a2a2a;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo h1 {
+            font-size: 1.6rem;
+            letter-spacing: 2px;
+            color: #d4af37;
+        }
+
+        .logo p {
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            color: #888;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #ccc;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .nav-menu a:hover {
+            color: #d4af37;
+        }
+
+       
+        .hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+
+        .hero-content h2 {
+            font-size: 4rem;
+            color: #d4af37;
+            font-weight: 600;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 20px auto;
+            color: #bbb;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #d4af37;
+            color: #0a0a0a;
+            padding: 14px 38px;
+            border-radius: 0px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #b8942c;
+            transform: scale(1.02);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            margin-left: 16px;
+        }
+
+        .btn-outline:hover {
+            background: #d4af37;
+            color: #0a0a0a;
+        }
+
+        
+        section {
+            padding: 90px 0;
+            border-bottom: 1px solid #1f1f1f;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 56px;
+            color: #d4af37;
+            letter-spacing: -0.5px;
+        }
+
+        /* ===== ABOUT (2 paragraphs + images) ===== */
+        .about-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            line-height: 1.7;
+            margin-bottom: 24px;
+            color: #c0c0c0;
+        }
+
+        .about-images {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .about-images img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            filter: grayscale(20%);
+            transition: 0.3s;
+        }
+
+        .about-images img:hover {
+            filter: grayscale(0%);
+            transform: scale(1.02);
+        }
+
+       
+        .products-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background: #111;
+            width: 280px;
+            border: 1px solid #2a2a2a;
+            transition: 0.2s;
+        }
+
+        .product-card:hover {
+            border-color: #d4af37;
+            transform: translateY(-5px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+            color: #d4af37;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 12px 0;
+            color: #fff;
+        }
+
+        .add-to-cart {
+            background: #d4af37;
+            color: #0a0a0a;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .add-to-cart:hover {
+            background: #b8942c;
+        }
+
+      
+        .cart-section {
+            background: #0f0f0f;
+            border: 1px solid #2a2a2a;
+            padding: 28px;
+            margin-top: 20px;
+        }
+
+        .cart-items {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .cart-total {
+            text-align: right;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+
+       
+        .essay-box {
+            background: #0f0f0f;
+            padding: 48px;
+            border-left: 4px solid #d4af37;
+            line-height: 1.7;
+        }
+
+        .essay-box h3 {
+            font-size: 1.8rem;
+            margin-bottom: 24px;
+            color: #d4af37;
+        }
+
+       
+        footer {
+            background: #050505;
+            padding: 50px 32px 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .social-icons a {
+            color: #888;
+            font-size: 1.5rem;
+            margin-right: 20px;
+            transition: 0.2s;
+        }
+
+        .social-icons a:hover {
+            color: #d4af37;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 48px;
+            font-size: 0.75rem;
+            color: #555;
+        }
+
+        a {
+            color: #d4af37;
+        }
+
+        @media (max-width: 800px) {
+            .nav-container { flex-direction: column; gap: 16px; }
+            .hero-content h2 { font-size: 2.5rem; }
+            .about-grid { flex-direction: column; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="nav-container">
+        <div class="logo">
+            <h1>JAY'S</h1>
+            <p>KITCHEN & BAR</p>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#home">HOME</a></li>
+            <li><a href="#about">STORY</a></li>
+            <li><a href="#shop">MENU SHOP</a></li>
+            <li><a href="#contact">CONTACT</a></li>
+        </ul>
+    </div>
+</header>
+
+<main>
+   
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h2>JAY'S RESTAURANT</h2>
+            <p>Modern comfort · Bold flavors · Dark elegance</p>
+            <div>
+                <a href="#shop" class="btn">ORDER ONLINE</a>
+                <a href="#about" class="btn btn-outline">OUR STORY</a>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">OUR PHILOSOPHY</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>Jay's Restaurant redefines comfort food. Located in the heart of the city, we blend bold international techniques with local ingredients. Every dish is crafted with intention — from our charcoal-grilled octopus to our signature miso-glazed eggplant. We believe dining should be an experience: intimate, surprising, and deeply satisfying.</p>
+                    <p>Founded by Chef Jay Chen in 2018, our kitchen is a laboratory of flavor. We work directly with small farms and fisheries to ensure freshness and sustainability. Whether you're here for a quiet dinner or a celebration, Jay's offers a warm, moody atmosphere where food and conversation flow freely. Come as you are — leave inspired.</p>
+                </div>
+                <div class="about-images">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80" alt="plate">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=500&q=80" alt="restaurant interior">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500&q=80" alt="kitchen">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=500&q=80" alt="chef cooking">
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <section id="shop">
+        <div class="container">
+            <h2 class="section-title">JAY'S MARKET</h2>
+            <div class="products-grid" id="productsGrid"></div>
+
+           
+            <div class="cart-section">
+                <h3><i class="fas fa-shopping-bag"></i> YOUR CART</h3>
+                <ul id="cartList" class="cart-items"></ul>
+                <div id="cartTotal" class="cart-total">TOTAL: R0.00</div>
+                <button id="checkoutBtn" class="btn" style="width:100%; margin-top:16px;">CHECKOUT →</button>
+                <button id="clearCartBtn" style="background:none; border:none; color:#888; margin-top:12px; cursor:pointer;">Clear cart</button>
+            </div>
+        </div>
+    </section>
+
+    
+ 
+</main>
+
+
+<footer id="contact">
+    <div class="footer-content">
+        <div>
+            <h3 style="color:#d4af37;">JAY'S</h3>
+            <p>42 Jalan Sultan, Kuala Lumpur</p>
+            <p>+266 59586067</p>
+            <p>hello@jaysrestaurant.com</p>
+        </div>
+        <div>
+            <h4 style="color:#d4af37;">Hours</h4>
+            <p>Mon - Thu: 5pm - 11pm</p>
+            <p>Fri - Sun: 12pm - 12am</p>
+        </div>
+        <div>
+            <h4 style="color:#d4af37;">Follow</h4>
+            <div class="social-icons">
+                <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="https://wa.me/60123456789" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <p style="margin-top: 16px;"><a href="https://www.eater.com/" target="_blank" style="color:#d4af37;">Featured on Eater →</a> (external)</p>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>© 2026 Jay's Restaurant — Modern Comfort. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    
+    const products = [
+        { id: 1, name: "Charred Octopus", price: 32, description: "Smoked paprika, fingerling potatoes, garlic aioli", image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&q=80" },
+        { id: 2, name: "Miso Glazed Eggplant", price: 24, description: "Sesame, scallions, fermented chili", image: "https://images.unsplash.com/photo-1546069901-d5bfd2cbfb1f?w=500&q=80" },
+        { id: 3, name: "Saffron Seafood Paella", price: 38, description: "Shrimp, mussels, chorizo, bomba rice", image: "https://images.unsplash.com/photo-1534080564583-6be75777b70a?w=500&q=80" }
+    ];
+
+    let cart = [];
+
+    function renderProducts() {
+        const grid = document.getElementById('productsGrid');
+        if (!grid) return;
+        grid.innerHTML = products.map(p => `
+            <div class="product-card">
+                <img src="${p.image}" alt="${p.name}">
+                <div class="product-info">
+                    <h3>${p.name}</h3>
+                    <div style="font-size:0.8rem; color:#aaa;">${p.description}</div>
+                    <div class="price">R${p.price}</div>
+                    <button class="add-to-cart" data-id="${p.id}">ADD TO CART</button>
+                </div>
+            </div>
+        `).join('');
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = parseInt(btn.getAttribute('data-id'));
+                addToCart(id);
+            });
+        });
+    }
+
+    function addToCart(id) {
+        const product = products.find(p => p.id === id);
+        const existing = cart.find(i => i.id === id);
+        if (existing) existing.quantity++;
+        else cart.push({ ...product, quantity: 1 });
+        renderCart();
+    }
+
+    function removeItem(id) {
+        cart = cart.filter(i => i.id !== id);
+        renderCart();
+    }
+
+    function updateQuantity(id, delta) {
+        const item = cart.find(i => i.id === id);
+        if (item) {
+            item.quantity += delta;
+            if (item.quantity <= 0) removeItem(id);
+            else renderCart();
+        }
+    }
+
+    function renderCart() {
+        const cartList = document.getElementById('cartList');
+        const total = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+        if (cart.length === 0) {
+            cartList.innerHTML = '<li style="color:#666;">Your cart is empty</li>';
+        } else {
+            cartList.innerHTML = cart.map(i => `
+                <li class="cart-item">
+                    <div><strong>${i.name}</strong> x${i.quantity}</div>
+                    <div>$${(i.price * i.quantity).toFixed(2)} 
+                        <button onclick="updateQuantity(${i.id}, -1)" style="background:none; border:none; color:#d4af37; cursor:pointer;">−</button>
+                        <button onclick="updateQuantity(${i.id}, 1)" style="background:none; border:none; color:#d4af37; cursor:pointer;">+</button>
+                        <button onclick="removeItem(${i.id})" style="background:none; border:none; color:#d4af37; cursor:pointer;">🗑</button>
+                    </div>
+                </li>
+            `).join('');
+        }
+        document.getElementById('cartTotal').innerText = `TOTAL: R${total.toFixed(2)}`;
+    }
+
+    function checkout() {
+        if (cart.length === 0) alert("Your cart is empty. Add some delicious dishes!");
+        else {
+            const total = cart.reduce((s, i) => s + (i.price * i.quantity), 0);
+            alert(`✅ Order placed! Total: $${total.toFixed(2)}\nThank you for dining with Jay's.`);
+            cart = [];
+            renderCart();
+        }
+    }
+
+    document.getElementById('checkoutBtn')?.addEventListener('click', checkout);
+    document.getElementById('clearCartBtn')?.addEventListener('click', () => { cart = []; renderCart(); });
+
+    renderProducts();
+    renderCart();
+
+    // make functions global for onclick
+    window.updateQuantity = updateQuantity;
+    window.removeItem = removeItem;
+</script>
+</body>
+</html>
